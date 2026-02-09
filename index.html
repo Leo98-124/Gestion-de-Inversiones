@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Portafolio LEO - Login</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      /* Fondo moderno con temática financiera */
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-box {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      width: 300px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #203a43;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 95%;
+      padding: 10px;
+      background: #2c5364;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #203a43;
+    }
+
+    .links {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .links a {
+      color: #2c5364;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+
+    .links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Formulario oculto para editar cuenta */
+    .hidden { display: none; }
+    .form-box {
+      margin-top: 20px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Iniciar sesión</h2>
+    <label>Usuario:</label><br>
+    <input type="text" id="loginUser"><br>
+    <label>Contraseña:</label><br>
+    <input type="password" id="loginPass"><br>
+    <button onclick="login()">Entrar</button>
+
+    <div class="links">
+      <a href="#" onclick="mostrarRegistro()">Crear cuenta</a> | 
+      <a href="#" onclick="mostrarEditarCuenta()">Olvidé mi contraseña</a>
+    </div>
+
+    <!-- Registro -->
+    <div id="registerBox" class="hidden form-box">
+      <h3>Crear cuenta</h3>
+      <label>Nombre:</label><br>
+      <input type="text" id="regUser"><br>
+      <label>Contraseña:</label><br>
+      <input type="password" id="regPass"><br>
+      <button onclick="registrar()">Guardar</button>
+      <p><a href="#" onclick="mostrarLogin()">Volver al login</a></p>
+    </div>
+
+    <!-- Editar cuenta -->
+    <div id="editBox" class="hidden form-box">
+      <h3>Recuperar/Editar cuenta</h3>
+      <label>Nuevo usuario:</label><br>
+      <input type="text" id="editUser"><br>
+      <label>Nueva contraseña:</label><br>
+      <input type="password" id="editPass"><br>
+      <button onclick="guardarEdicion()">Guardar cambios</button>
+      <p><a href="#" onclick="mostrarLogin()">Volver al login</a></p>
+    </div>
+  </div>
+
+<script src="auth.js"></script>
+<script>
+  // Mostrar login
+  function mostrarLogin() {
+    document.getElementById("registerBox").classList.add("hidden");
+    document.getElementById("editBox").classList.add("hidden");
+  }
+
+  // Mostrar registro
+  function mostrarRegistro() {
+    document.getElementById("registerBox").classList.remove("hidden");
+    document.getElementById("editBox").classList.add("hidden");
+  }
+
+  // Mostrar edición de cuenta
+  function mostrarEditarCuenta() {
+    document.getElementById("editBox").classList.remove("hidden");
+    document.getElementById("registerBox").classList.add("hidden");
+  }
+
+  // Guardar cambios de usuario y contraseña
+  function guardarEdicion() {
+    let nuevoUser = document.getElementById("editUser").value.trim();
+    let nuevoPass = document.getElementById("editPass").value.trim();
+
+    if(nuevoUser && nuevoPass) {
+      localStorage.setItem("usuario", nuevoUser);
+      localStorage.setItem("contraseña", nuevoPass);
+      mostrarMensaje("Cuenta actualizada correctamente. Se cerrará la sesión.", "success");
+      window.location.href = "index.html"; // redirigir al login
+    } else {
+      mostrarMensaje("Completa todos los campos", "error");
+    }
+  }
+
+  // Función para mostrar mensajes flotantes en el centro
+  function mostrarMensaje(texto, tipo) {
+    let msgDiv = document.createElement("div");
+    msgDiv.innerText = texto;
+    msgDiv.style.position = "fixed";
+    msgDiv.style.top = "50%";
+    msgDiv.style.left = "50%";
+    msgDiv.style.transform = "translate(-50%, -50%)";
+    msgDiv.style.padding = "15px 30px";
+    msgDiv.style.borderRadius = "8px";
+    msgDiv.style.color = "white";
+    msgDiv.style.fontFamily = "Arial, sans-serif";
+    msgDiv.style.zIndex = "9999";
+    msgDiv.style.boxShadow = "0 4px 10px rgba(0,0,0,0.3)";
+    msgDiv.style.textAlign = "center";
+
+    if(tipo === "success") {
+      msgDiv.style.background = "#2ecc71"; // verde éxito
+    } else {
+      msgDiv.style.background = "#e74c3c"; // rojo error
+    }
+
+    document.body.appendChild(msgDiv);
+
+    setTimeout(() => {
+      msgDiv.remove();
+    }, 3000);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title id="pageTitle">Portafolio LEO</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="backup.js"></script> <!-- Módulo para exportar/importar -->
+  <link rel="stylesheet" href="./style.css"> <!-- Enlace al CSS externo -->
+  <style>
+    /* Botones en la parte superior derecha */
+    #topButtons {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
+    #topButtons button {
+      margin-left: 10px;
+    }
+    .hidden { display: none; }
+    .nota {
+      font-size: 0.9em;
+      color: #444;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="welcomeMsg">Bienvenido</h1>
+
+  <!-- Contenedor de botones superiores -->
+  <div id="topButtons">
+    <button id="editBtn" onclick="mostrarEditarCuenta()">Editar cuenta</button>
+    <button id="logoutBtn" onclick="cerrarSesion()">Cerrar sesión</button>
+  </div>
+
+  <!-- Formulario oculto para editar cuenta -->
+  <div id="editBox" class="hidden form-box">
+    <h2>Editar cuenta</h2>
+    <label>Nuevo usuario:</label><br>
+    <input type="text" id="editUser"><br><br>
+    <label>Nueva contraseña:</label><br>
+    <input type="password" id="editPass"><br><br>
+    <button onclick="guardarEdicion()">Guardar cambios</button>
+    <p><a href="#" onclick="ocultarEditarCuenta()">Cancelar</a></p>
+  </div>
+
+  <div id="listaAnios"></div>
+  <button onclick="agregarPortafolio()">Agregar portafolio</button>
+
+  <div id="contenedorPortafolio">
+    <!-- Ajuste: tabla envuelta en contenedor responsivo -->
+    <div class="table-container">
+      <table id="tablaAcciones">
+        <!-- aquí va tu tabla de activos y dividendos -->
+      </table>
+    </div>
+  </div>
+
+  <!-- ✅ Controles para Seguimiento Mensual (ocultos por defecto) -->
+  <div id="mensualControls_2026" class="hidden">
+    <button id="btnActualizarMensual_2026" onclick="refrescarMensual(2026)">Actualizar tabla</button>
+    <p id="infoMensual_2026" class="nota">
+      Usa el botón de "Actualizar tabla" cada vez que agregues un dividendo en la tabla de Acciones y Dividendos para refrescar esta vista.
+    </p>
+  </div>
+
+  <!-- Contenedor vacío para Seguimiento Mensual -->
+  <div id="contenedorMensual_2026"></div>
+
+  <!-- Enlazar módulos externos al final para evitar errores de funciones no definidas -->
+  <script src="acciones.js"></script>
+  <script src="portafolio.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+  <script src="mensual.js"></script>
+  <script src="main.js"></script>
+
+  <script>
+    // Ajuste: redirigir al login solo si no hay sesión
+    window.onload = function() {
+      let usuario = localStorage.getItem("usuario");
+      let contraseña = localStorage.getItem("contraseña");
+
+      if(!usuario || !contraseña) {
+        // Si no hay sesión, mandar al login
+        window.location.href = "index.html";
+      } else {
+        // Mostrar el nombre del usuario registrado
+        document.getElementById("welcomeMsg").innerText = "Bienvenido " + usuario;
+        document.getElementById("pageTitle").innerText = "Portafolio de " + usuario;
+        // Asegurar que el formulario esté oculto al cargar
+        document.getElementById("editBox").classList.add("hidden");
+      }
+    };
+
+    // Mostrar formulario de edición
+    function mostrarEditarCuenta() {
+      document.getElementById("editBox").classList.remove("hidden");
+    }
+
+    // Ocultar formulario de edición
+    function ocultarEditarCuenta() {
+      document.getElementById("editBox").classList.add("hidden");
+    }
+
+    // Guardar cambios de usuario y contraseña
+    function guardarEdicion() {
+      let nuevoUser = document.getElementById("editUser").value.trim();
+      let nuevoPass = document.getElementById("editPass").value.trim();
+
+      if(nuevoUser && nuevoPass) {
+        localStorage.setItem("usuario", nuevoUser);
+        localStorage.setItem("contraseña", nuevoPass);
+        alert("Cuenta actualizada correctamente. Se cerrará la sesión.");
+        window.location.href = "index.html"; // redirigir al login
+      } else {
+        alert("Completa todos los campos");
+      }
+    }
+
+    // Cerrar sesión
+    function cerrarSesion() {
+      localStorage.removeItem("usuario");
+      localStorage.removeItem("contraseña");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>

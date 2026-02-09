@@ -1,0 +1,161 @@
+/* ====== Estilo global minimalista financiero ====== */
+body {
+  font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #f9fafb, #dce3eb, #b0c4de);
+  margin: 0;
+  padding: 20px;
+  color: #2c3e50;
+  max-width: 1500px;
+  margin: auto;
+
+
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 10px;
+}
+
+
+
+/* ====== Botones ====== */
+button {
+  margin: 5px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #2c3e50; /* azul oscuro financiero */
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #27ae60;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* ====== Pestañas ====== */
+.tabs {
+  display: flex;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 12px;
+  cursor: pointer;
+  border: none;
+  background: #f0f0f0;
+  color: #333;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.tabs button.active {
+  background: #2c3e50;
+  color: #fff;
+}
+
+/* ====== Contenido de pestañas ====== */
+.tab-content {
+  display: none;
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* ====== Tablas ====== */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: #fff;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+th, td {
+  border: 1px solid #e0e0e0;
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  background: #f5f7fa;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+td[contenteditable="true"] {
+  background: #fcfcfc;
+}
+
+td.no-edit {
+  background: #f0f0f0;
+  font-weight: bold;
+}
+
+/* ====== Formularios ====== */
+#formulario, #formMetas {
+  display: none;
+  margin-top: 20px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+input, select {
+  margin: 8px;
+  padding: 10px;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* ====== Barras de progreso ====== */
+.barra {
+  height: 20px;
+  background: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 5px 0;
+}
+
+.progreso {
+  height: 100%;
+  background: #27ae60; /* verde financiero */
+  text-align: center;
+  color: #fff;
+  font-size: 12px;
+  transition: width 0.5s ease;
+}
+
+/* ====== Gráficas ====== */
+#graficoPastel, #lineChart {
+  max-width: 900px;
+  margin: 30px auto;
+}
+
+/* ====== Pantalla principal ====== */
+#listaAnios {
+  margin: 20px 0;
+}
+
+#listaAnios button {
+  background: #27ae60; /* verde financiero */
+}
+
+#listaAnios button:hover {
+  background: #1e8449;
+}
